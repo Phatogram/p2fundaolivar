@@ -1,0 +1,5 @@
+# rutas.txt - Sites considerados SISTEMAS EXTERNOS para el diagrama de contenedores C4
+https://api.frankfurter.dev            (API publica de tipo de cambio - valorizacion del inventario)
+tcp://localhost:61616                  (Broker ActiveMQ - mensajeria, protocolo OpenWire/JMS)
+stomp://localhost:61613                (Broker ActiveMQ - mensajeria, protocolo STOMP)
+http://localhost:8161                  (Consola web de administracion de ActiveMQ)
