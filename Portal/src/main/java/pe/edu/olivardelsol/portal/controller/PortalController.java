@@ -35,6 +35,11 @@ public class PortalController {
     @GetMapping(value = "/tablero", produces = MediaType.APPLICATION_JSON_VALUE)
     public String tablero(@RequestParam(name = "cantidad", defaultValue = "10") int cantidad) {
 
+        String url = loteServerUrl + "/lotes?cantidad=" + cantidad;
+
+        return restClient.get().uri(url).retrieve().body(String.class);
+
+
         // TODO: Construir la URL  loteServerUrl + "/lotes?cantidad=" + cantidad
         //       e invocarla con restClient. Retornar la respuesta obtenida.
         //
@@ -44,7 +49,7 @@ public class PortalController {
         //                   .retrieve()
         //                   .body(String.class);
 
-        return null; // <-- reemplazar
+        //return null; // <-- reemplazar ya no se pone nada 
     }
 
     /**
@@ -57,7 +62,10 @@ public class PortalController {
 
         // TODO: Invocar con restClient el endpoint /certificado de LoteServer
         //       y retornar el HTML obtenido.
-
-        return null; // <-- reemplazar
+        return restClient.get()
+                .uri(loteServerUrl + "/certificado")
+                .retrieve()
+                .body(String.class);
+       // return null; // <-- reemplazar
     }
 }

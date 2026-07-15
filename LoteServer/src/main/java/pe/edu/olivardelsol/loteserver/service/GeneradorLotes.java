@@ -51,7 +51,19 @@ public class GeneradorLotes {
      */
     public List<Lote> generarLotes(int cantidad) {
         List<Lote> lotes = new ArrayList<>();
-
+        for (int i = 1; i <= cantidad; i++) {
+            String productor = faker.company().name();
+            String codigoLote = faker.numerify("OLI-2026-#####");
+            String variedad = VARIEDADES[faker.random().nextInt(VARIEDADES.length)];
+            double acidez = faker.number().randomDouble(2, 0, 1);
+            if (acidez < 0.1) acidez = 0.1;
+            if (acidez > 0.8) acidez = 0.8;
+            double volumen = faker.number().randomDouble(2, 50, 2000);
+            String fecha = formatoFecha.format(new Date());
+            lotes.add(new Lote(productor, codigoLote, variedad,
+                    acidez, volumen, fecha));
+        }
+        return lotes;
         // TODO: Recorrer desde 1 hasta "cantidad" y en cada iteracion
         //       crear un objeto Lote con datos generados por Faker y
         //       agregarlo a la lista "lotes".
@@ -63,6 +75,6 @@ public class GeneradorLotes {
         //   faker.number().randomDouble(2, ...)          -> acidez / volumen
         //   formatoFecha.format(new Date())              -> fecha de envasado
 
-        return lotes;
+      //  return lotes;
     }
 }

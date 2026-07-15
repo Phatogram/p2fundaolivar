@@ -9,9 +9,13 @@ import org.springframework.web.bind.annotation.RestController;
 import pe.edu.olivardelsol.loteserver.model.Lote;
 import pe.edu.olivardelsol.loteserver.service.GeneradorLotes;
 
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Endpoints de LoteServer:
@@ -32,11 +36,12 @@ public class LoteController {
      */
     @GetMapping(value = "/lotes", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<Lote> lotes(@RequestParam(name = "cantidad", defaultValue = "10") int cantidad) {
+        return generadorLotes.generarLotes(cantidad);
 
         // TODO: Invocar al servicio generadorLotes para obtener la lista
         //       de "cantidad" lotes y retornarla.
 
-        return null; // <-- reemplazar
+    //    return null; // <-- reemplazar
     }
 
     /**
@@ -50,15 +55,24 @@ public class LoteController {
     @GetMapping(value = "/certificado", produces = MediaType.TEXT_HTML_VALUE)
     public String certificado() throws Exception {
 
+
+
         // 1. Leer la plantilla desde resources
         ClassPathResource recurso = new ClassPathResource("PlantillaLote.html");
         String plantilla = new String(
                 recurso.getInputStream().readAllBytes(),
                 StandardCharsets.UTF_8);
 
+
         // 2. Generar un lote de ejemplo
         Lote lote = generadorLotes.generarLoteEjemplo();
-
+        plantilla = plantilla.replace("$productor", lote.getProductor());
+        plantilla = plantilla.replace("$lote", lote.getLote());
+        plantilla = plantilla.replace("$variedad", lote.getVariedad());
+        plantilla = plantilla.replace("$acidez", String.valueOf(lote.getAcidez()));
+        plantilla = plantilla.replace("$volumen", String.valueOf(lote.getVolumen()));
+        plantilla = plantilla.replace("$fechaenvasado", lote.getFechaEnvasado());
+        return plantilla;
         // 3. TODO: Reemplazar en la variable "plantilla" cada campo
         //          personalizado por el valor correspondiente del objeto lote.
         //
@@ -73,6 +87,6 @@ public class LoteController {
         //    Pista: plantilla = plantilla.replace("$productor", ...);
 
         // 4. Retornar el HTML resultante
-        return plantilla;
+      //  return plantilla;
     }
 }

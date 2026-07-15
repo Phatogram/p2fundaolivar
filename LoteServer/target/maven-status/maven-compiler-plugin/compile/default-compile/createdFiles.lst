@@ -1,0 +1,4 @@
+pe\edu\olivardelsol\loteserver\LoteServerApplication.class
+pe\edu\olivardelsol\loteserver\model\Lote.class
+pe\edu\olivardelsol\loteserver\service\GeneradorLotes.class
+pe\edu\olivardelsol\loteserver\controller\LoteController.class

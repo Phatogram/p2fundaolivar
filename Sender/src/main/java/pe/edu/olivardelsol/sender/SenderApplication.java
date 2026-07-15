@@ -61,7 +61,7 @@ public class SenderApplication implements CommandLineRunner {
             // TODO: Enviar la variable "mensaje" a la cola "colaDestino"
             //       utilizando jmsTemplate.
             //       Pista: jmsTemplate.convertAndSend(...)
-
+            jmsTemplate.convertAndSend(colaDestino, mensaje);
             System.out.println("Enviado [" + i + "]: " + mensaje);
         }
 

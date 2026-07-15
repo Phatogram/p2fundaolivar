@@ -50,6 +50,13 @@ def generar_lote(numero):
     #   lote["acidez"]         -> round(fake.pyfloat(min_value=0.1, max_value=0.8), 2)
     #   lote["volumen"]        -> round(fake.pyfloat(min_value=50, max_value=2000), 2)
     #   lote["fechaenvasado"]  -> fake.date_time_this_year().strftime("%d/%m/%Y %H:%M:%S")
+    lote["productor"] = fake.company()
+    lote["lote"] = fake.numerify("OLI-2026-#####")
+    lote["variedad"] = fake.random_element(VARIEDADES)
+    lote["acidez"] = round(fake.pyfloat(min_value=0.1, max_value=0.8), 2)
+    lote["volumen"] = round(fake.pyfloat(min_value=50, max_value=2000), 2)
+    lote["fechaenvasado"] = fake.date_time_this_year().strftime("%d/%m/%Y %H:%M:%S")
+
 
     return lote
 

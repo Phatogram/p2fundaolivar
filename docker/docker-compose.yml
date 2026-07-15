@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  activemq:
+    image: apache/activemq-classic:5.18.3
+    container_name: activemq
+    ports:
+      - "61616:61616"  # Puerto OpenWire para Java
+      - "61613:61613"  # Puerto STOMP para Python
+      - "8161:8161"    # Consola Web (admin/admin)
+    networks:
+      - olivar-network
+
+  loteserver:
+    build:
+      context: ../LoteServer  # CUIDADO: Verifica que tu carpeta se llame exactamente así
+      dockerfile: Dockerfile
+    container_name: loteserver
+    ports:
+      - "8080:8080"
+    depends_on:
+      - activemq
+    networks:
+      - olivar-network
+
+  portal:
+    build:
+      context: ../Portal      # CUIDADO: Verifica que tu carpeta se llame exactamente así
+      dockerfile: Dockerfile
+    container_name: portal
+    ports:
+      - "8081:8081"
+    environment:
+      - LOTESERVER_URL=http://loteserver:8080
+    depends_on:
+      - loteserver
+    networks:
+      - olivar-network
+
+  sender:
+    build:
+      context: ../Sender      # CUIDADO: Verifica que tu carpeta se llame exactamente así
+      dockerfile: Dockerfile
+    container_name: sender
+    depends_on:
+      - activemq
+    networks:
+      - olivar-network
+
+networks:
+  olivar-network:
+    driver: bridge
